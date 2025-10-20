@@ -1,0 +1,27 @@
+@if(investMentData()?.length === 0 || !investMentData()) {
+<p class="center">Please enter some values and press "Calculate".</p>
+}
+@else {
+<table>
+    <thead>
+        <tr>
+            <th>Year</th>
+            <th>Investment Value</th>
+            <th>Interest (Year)</th>
+            <th>Total Interest</th>
+            <th>Invested Capital</th>
+        </tr>
+    </thead>
+    <tbody>
+        @for(data of investMentData(); track data.year) {
+        <tr>
+            <td>{{data.year}}</td>
+            <td>{{data.valueEndOfYear | currency : 'INR'}}</td>
+            <td>{{data.interest | currency : 'INR'}}</td>
+            <td>{{data.totalInterest | currency : 'INR'}}</td>
+            <td>{{data.totalAmountInvested | currency : 'INR'}}</td>
+        </tr>
+        }
+    </tbody>
+</table>
+}
